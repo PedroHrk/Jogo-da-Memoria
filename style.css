@@ -1,0 +1,49 @@
+/* Occupa a tela toda e centraliza o conteúdo */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh; /* 100% da altura da visão do navegador */
+    display: flex; /* ativa o modo flx */
+    flex-direction: column; /* coloca os itens um abaixo do outro (título e jogo) */
+    align-items: center; /* centraliza na horizontal */
+    justify-content: center; /* cntraliza na vertical */
+    background: linear-gradient(#231a18, #52171b, #231a18);
+    font-family: 'brush script mt';
+    color: #644f35;
+}
+
+/* Organiza as cartas em grades */
+.tabuleiro{
+    display: grid; /* Ativa o modo grade */
+    grid-template-columns: repeat(4, 1fr); /* Cria 4 colunas iguais */
+    gap: 10px; /* espaçamento entre as cartas */
+    margin-top: 20px;
+}
+
+.carta{
+    width: 100px;
+    height: 140px;
+    background-color: #2e3d49;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    position: relative;
+}
+
+.face-frente{
+    display: none;
+}
+
+.carta.virada .face-verso{
+    display: none;
+}
+
+.carta.virada .face-frente{
+    display: block;
+}
+
+.carta img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
